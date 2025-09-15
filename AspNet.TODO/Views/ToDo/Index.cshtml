@@ -1,0 +1,59 @@
+﻿@model IEnumerable<AspNet.TODO.Models.ToDo>
+
+@{
+    ViewData["Title"] = "View";
+}
+
+<h1>View</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Prioritet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Task)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NapravitiDo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Odradeno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PonavljajuciTask)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Prioritet)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Task)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NapravitiDo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Odradeno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PonavljajuciTask)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
